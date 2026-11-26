@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T20:43:00+02:00",
+  "title": "Design System: Listransfer",
+  "extensions": {
+    "colorMeta": {
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "oklch(0.07 0 0)",
+        "tonalRamp": [
+          "oklch(0.07 0 0)",
+          "oklch(0.115 0 0)",
+          "oklch(0.165 0 0)",
+          "oklch(0.22 0 0)",
+          "oklch(0.42 0 0)",
+          "oklch(0.68 0 0)",
+          "oklch(0.86 0 0)",
+          "oklch(0.98 0 0)"
+        ]
+      },
+      "signal": {
+        "role": "secondary",
+        "displayName": "Electric Cobalt Signal",
+        "canonical": "oklch(0.62 0.15 230)",
+        "tonalRamp": [
+          "oklch(0.20 0.06 230)",
+          "oklch(0.32 0.10 230)",
+          "oklch(0.45 0.14 230)",
+          "oklch(0.52 0.16 230)",
+          "oklch(0.62 0.15 230)",
+          "oklch(0.74 0.12 230)",
+          "oklch(0.86 0.06 230)",
+          "oklch(0.95 0.02 230)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Patchbay Amber",
+        "canonical": "oklch(0.74 0.14 68)",
+        "tonalRamp": [
+          "oklch(0.22 0.05 68)",
+          "oklch(0.36 0.09 68)",
+          "oklch(0.52 0.15 58)",
+          "oklch(0.64 0.15 65)",
+          "oklch(0.74 0.14 68)",
+          "oklch(0.84 0.10 72)",
+          "oklch(0.92 0.05 75)",
+          "oklch(0.97 0.02 80)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Section headers in main workspace." },
+      "title": { "displayName": "Title", "purpose": "Dialog and card titles." },
+      "body": { "displayName": "Body", "purpose": "Playlist rows, labels, and descriptions." },
+      "label": { "displayName": "Mono Data", "purpose": "Tabular track counts, URIs, and durations." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Snappy responsive UI entries and button press feedback." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Smooth on-screen layout shifts and morphs." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Sheet and collapsible height reveals." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Stark monochrome primary CTA with tactile press scale.",
+      "html": "<button class=\"ds-btn-primary\">Transfer selected</button>",
+      "css": ".ds-btn-primary { background: oklch(0.98 0 0); color: oklch(0.08 0 0); padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; border: none; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Rail Panel",
+      "kind": "nav",
+      "refersTo": "rail-panel",
+      "description": "Tonal stepped left utility rail surface.",
+      "html": "<aside class=\"ds-rail\">Source -> Destination</aside>",
+      "css": ".ds-rail { background: oklch(0.115 0 0); color: oklch(0.98 0 0); padding: 16px; border-right: 1px solid oklch(0.22 0 0); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Monochrome Utility Rail",
+    "overview": "Listransfer is a utilitarian desktop-first migration console modeled on the crisp restraint of Raycast and Vercel. A persistent left utility rail holds the Source (Deck A) and Destination (Deck B) account slots alongside section navigation, keeping the user's playlists front-and-center in the main canvas and pinning configuration and execution to a single sticky bottom action dock.",
+    "keyCharacteristics": [
+      "Dark-first monochrome surface hierarchy with instant Light mode switching",
+      "Persistent 256px left utility rail paired with a clean single-column playlist workspace and sticky bottom dock",
+      "Electric cobalt (230deg OKLCH) reserved strictly for active connection dots, transfer progress fills, and syncing indicators (<= 10% of surface)",
+      "Fast, purposeful micro-interactions (<= 220ms, ease-out curves, press feedback) that never block keyboard input"
+    ],
+    "rules": [
+      { "name": "The <=10% Signal Rule", "body": "Cobalt, amber, emerald, and crimson appear only on active dots, progress bars, badges, and warnings. Inactive UI stays purely monochrome.", "section": "colors" },
+      { "name": "The Tabular Mono Rule", "body": "Every numeric counter, fraction, timestamp, and URI uses JetBrains Mono with tabular-nums so numbers never jitter as counts update live.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Cards, list rows, and buttons carry zero drop shadow. Only floating overlays sit above the page plane with crisp hairline borders.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep playlists immediately visible on the primary canvas with comfortable breathing room (gap-2, py-3 rows) rather than cramped spreadsheet cells.",
+      "Do animate only purposeful state transitions (Checkbox, Collapsible, DigitSwap, StatusIcon, CopyButton, Switch, Alert) under 250ms using cubic-bezier(0.23, 1, 0.32, 1) and respect prefers-reduced-motion.",
+      "Do enforce WCAG AA+ contrast (>= 4.5:1 for muted text and placeholders) in both Dark (default) and Light modes."
+    ],
+    "donts": [
+      "Don't use generic dark-with-neon-green Spotify-clone styling, decorative gradients, or noisy SaaS KPI stat grids.",
+      "Don't hide playlists behind multi-step wizard walls — keep configuration compact in the rail, dialog, and bottom dock.",
+      "Don't use transition: all, scale(0) entry animations, ease-in curves, side-stripe border-left accents, ghost cards (border + wide soft shadow), or animations on keyboard search typing."
+    ]
+  }
+}
